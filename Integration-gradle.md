@@ -1,0 +1,38 @@
+### Install the SDK using gradle
+
+In your IDE :
+
+1. Open your application `build.gradle` (not the project build.gradle file, but the one with `apply plugin: 'com.android.application'` on top)
+2. Add our Maven Repository:
+```groovy
+repositories{
+    maven {
+        url  "http://dl.bintray.com/teads/TeadsSDK-android"
+    }
+}
+```
+3. Add the SDK dependencies in the `dependencies` part, which should be containing `compile fileTree(dir: 'libs', include: ['*.jar'])` : 
+```groovy
+compile 'tv.teads.sdk:androidsdk:1.0.0'
+```
+4. Add this `packagingOptions` 
+```goovy
+android {
+    compileSdkVersion 22
+    buildToolsVersion "22.0.1"
+
+    ...
+
+    packagingOptions {
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/LICENSE'
+    }
+    ... 
+}
+```
+
+*Note: We internaly use Jackson parser and due to issue when building the app, we have to exclude the two files from the gradle build task. A new faster parser will be replacing Jackson in upcoming release.*
+
+**If your app still run, your good to implement one of our [[Ad Format Types|Ad-Format-Types]]**
+
+**Next step** :  [[Ad Format Types|Ad-Format-Types]]

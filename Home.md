@@ -3,12 +3,12 @@
 # Teads Android SDK: Integration guide
 
 ### [[Introduction & general information|Introduction]]
-  - [[Compatibility|Compatibility]]
-  - [[Placement IDs Registration|Placement-IDs-Registration]]
+  - [[Compatibility|Introduction#Compatibility]]
+  - [[Placement IDs Registration|Introduction#placement-ids-registration]]
 
 ### [[Integration|Integration]]
-  -  [[SDK Setup with Gradle|integration#gradle]]
-  -  [[SDK Setup with .jar|integration#jar]]
+  -  [[Gradle setup|Integration-gradle]]
+  -  [[.jar setup|Integration-jar]]
 
 ### [[Ad Format Types|Ad-Format-Types]]
   -  [[Native video|Native-video]]
@@ -17,7 +17,7 @@
     -  [[inSwipe|inSwipe]]
   -  [[Interstitial (inFlow)|Interstitial]]
 
-### [[Ad Preloading (planned for v1.1|Ad-Preloading]]
+### [[Ad Preloading (planned for v1.1)]]
 
 ### [[Good Practices|Good-Practices]]
 
