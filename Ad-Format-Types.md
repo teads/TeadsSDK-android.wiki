@@ -1,9 +1,9 @@
 Basically, you will have the choice between different ad format types. Each one leads to a different user experience and use case.
 
   - Native video
-Native video formats are made to display video using a native Android video player. They are fully integrated in user interface.
+    Native video formats are made to display video using a native Android video player. They are fully integrated in user interface.
 
-We provide different ad format types that use the native video player :
+    We provide different ad format types that use the native video player :
 
     - [[inRead|inRead]]
     - [[inBoard|inBoard]]

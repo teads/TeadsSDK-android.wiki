@@ -1,11 +1,11 @@
 ###Summary
-- [Display an inBoard in a ScrollView](#display-an-inrboard-in-a-scroll-view)
+- [Display an inBoard in a ScrollView](#display-an-inboard-in-a-scrollview)
   - [Step 1](#step-1)
   - [Step 1 bis](#step-1-bis)
   - [Step 2](#step-2)
   - [Step 3](#step-3)
   - [Step 4](#step-4)
-- [Receiving inBoard Delegate Callbacks](#receiving-inboard-delegate-callbacks)
+- [Receiving TeadsNativeVideo Callbacks](#receiving-teadsnativevideo-callbacks)
 
 ###Display an inBoard in a ScrollView
 
@@ -52,7 +52,7 @@ When using a ScrollView directly, the SDK will wrap the ScrollView's content ins
 
 ####Step 3
 
-Retrieve the FrameLayout. If you have folloew step1 bis, use your ScrollView.
+Retrieve the FrameLayout. If you have followed step1 bis, use your ScrollView.
 
 **Fragment** 
 ```java
@@ -119,13 +119,15 @@ Example :
     }
 ```
 
+When needed or directly after instantiation if view is ready, load the video : 
+`mTeadsNativeVideo.load();`
 
 For further informations about inBoard and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
 
 
 ### Receiving TeadsNativeVideo Callbacks
 
-TeadsNativeVideoEventListener includes a variety of callbacks that you may choose to implement in your view controller. Using these delegate methods, you can be notified of events such as when an ad has successfully loaded, or when the ad is about to present or dismiss a modal view.
+`TeadsNativeVideoEventListener` includes a variety of callbacks that you may choose to implement in your view controller. Using these delegate methods, you can be notified of events such as when an ad has successfully loaded, or when the ad is about to present or dismiss a modal view.
 
   ```java
 

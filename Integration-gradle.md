@@ -33,16 +33,18 @@ In your IDE :
     }
     ```
 
-*Note: We internaly use Jackson parser and due to issue when building the app, we have to exclude the two files from the gradle build task. A new faster parser will be replacing Jackson in upcoming release.*
+    *Note: We internaly use Jackson parser and due to issue when building the app, we have to exclude the two files from the gradle build task. A new faster parser will be replacing Jackson in upcoming release.*
 
 5. Sync gradle (via Sync Now button, or clean/rebuild gradle)
 6. Add permission in your `AndroidManifest.xml`
-```groovy
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-```
-*Note: See [[Optimize your manifest in Good Pratices|Good-Practices]]*
+
+    ```groovy
+        <uses-permission android:name="android.permission.INTERNET" />
+        <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+        <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    ```
+
+    *Note: See [[Optimize your manifest in Good Pratices|Good-Practices]]*
 
 **If your app still run, your good to implement one of our [[Ad Format Types|Ad-Format-Types]]**
 
