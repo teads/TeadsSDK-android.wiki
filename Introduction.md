@@ -1,10 +1,5 @@
 Teads allows you to integrate a single SDK into your app, and serve premium branded ads from Teads ad server. The following will take you through the steps to integrate the SDK into your Android application.
 
-###Summary
-- [Compatibility](#compatibility)
-- [Placement IDs Registration](#placement-ids-registration)
-
-
 ###Compatibility
 We officially support Android version from Android 4.1 (aka Jellybean, API 16). The SDK will not load and display video on version from API 9 to 15, so you can use the SDK without taking care of the Build.VERSION. 
 
