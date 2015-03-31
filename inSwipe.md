@@ -82,7 +82,7 @@ Before instanciating the TeadsNativeVideo, you have to configure at least the po
 
 The `adPosition` should be valid, for eg, if you have position from 0 to 8, don't set `adPosition=10`. 
 
-For more information about the TeadsConfiguration, [[see here|Teads-Configuration]]
+For more information about the TeadsConfiguration, [[see here|Customize-Ad]]
 
 ####Step 5
 

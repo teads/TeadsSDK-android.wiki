@@ -19,6 +19,8 @@
 
 ### [[Ad Preloading (planned in v1.1.0)|Ad-Preloading]]
 
+### [[Customize ad display|Customize-Ad]]
+
 ### [[Good Practices|Good-Practices]]
 
 ### [[Contacts and useful information|Contacts-and-useful-information]]
