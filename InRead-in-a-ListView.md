@@ -77,7 +77,7 @@ Instanciate a new TeadsNativeVideo. Pass :
 - the pid ([[see|Introduction#placement-ids-registration]]), 
 - the Ad Format : here an inRead
 - your listener (could be null)
-- the TeadsConfiguration defined in [[step 4|#step-4]].
+- the TeadsConfiguration defined in [step 4](#step-4).
 
 Example : 
 

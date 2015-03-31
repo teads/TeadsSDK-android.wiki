@@ -48,4 +48,52 @@ In your IDE :
 
 **If your app still run, your good to implement one of our [[Ad Format Types|Ad-Format-Types]]**
 
+
+
+**Full buid.gradle example :** 
+*rootProjet/yourApp/build.gradle*
+```groovy
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 22
+    buildToolsVersion "22.0.1"
+
+    defaultConfig {
+        applicationId "tv.teads.teadssdkdemo"
+        minSdkVersion 16
+        targetSdkVersion 22
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    packagingOptions {
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/LICENSE'
+    }
+}
+
+repositories{
+    maven {
+        url  "http://dl.bintray.com/teads/TeadsSDK-android"
+    }
+}
+
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+
+    // Teads SDK
+    compile 'tv.teads.sdk:androidsdk:1.0.1'
+}
+```
+
+
+
 **Next step** :  [[Ad Format Types|Ad-Format-Types]]

@@ -7,7 +7,7 @@
   -  [[.jar setup|Integration-jar]]
 
 **[[Ad Format Types|Ad-format-types]]**
-  - [[Native video|Native-video]]  
+  - Native video
     - [[inRead|inRead]]
     - [[inBoard|inBoard]]
     - [[inSwipe|inSwipe]]
