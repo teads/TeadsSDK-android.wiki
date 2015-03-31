@@ -9,7 +9,7 @@
 ###Display an inBoard in a WebView
 
 ####Step 1
-The video will be placed on top of your content inside the WebView. The WebView used should be an instance of `tv.teads.sdk.publisher.TeadsObservableWebView`. Example : 
+The video will be placed on top of your content above the WebView. The WebView used should be an instance of `tv.teads.sdk.publisher.TeadsObservableWebView`. Example : 
 
 ```java
 <?xml version="1.0" encoding="utf-8"?>
@@ -33,8 +33,8 @@ The video will be placed on top of your content inside the WebView. The WebView 
 
 2. Add the TeadsNativeVideo and TeadsObservableWebView as member of the class
   ```java
-    private TeadsNativeVideo       mTeadsNativeVideo;
-    private TeadsObservableWebView mTeadsWebView;
+  private TeadsNativeVideo       mTeadsNativeVideo;
+  private TeadsObservableWebView mTeadsWebView;
   ```
 
 ####Step 3
@@ -43,26 +43,27 @@ Retrieve the TeadsObservableWebView.
 
 **Fragment** 
 ```java
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        View rootView = inflater.inflate(R.layout.fragment_native_inboard_webview, container, false);
-        mTeadsWebView = (FrameLayout) rootView.findViewById(R.id.webViewNativeVideo);
-        return rootView;
-    }
+@Override
+public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                         Bundle savedInstanceState) {
+    View rootView = inflater.inflate(R.layout.fragment_native_inboard_webview, container, false);
+    mTeadsWebView = (TeadsObservableWebView) rootView.findViewById(R.id.webViewNativeVideo);
+    return rootView;
+}
 ```
 
 **Activity**
 ```java
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        ...
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+    ...
 
-        mTeadsWebView = (FrameLayout) findViewById(R.id.webViewNativeVideo);
-    }
+    mTeadsWebView = (TeadsObservableWebView) findViewById(R.id.webViewNativeVideo);
+}
 ```
+
 
 ####Step 4
 
@@ -77,44 +78,46 @@ Example :
 
 **Fragment** 
 ```java
-    @Override
-    public void onViewCreated(View view, Bundle savedInstanceState){
-        mTeadsNativeVideo = new TeadsNativeVideo(
-                this.getActivity(),
-                mTeadsWebView,
-                "27695",
-                TeadsNativeVideo.NativeVideoContainerType.inBoard,
-                this);
+@Override
+public void onViewCreated(View view, Bundle savedInstanceState){
+    mTeadsNativeVideo = new TeadsNativeVideo(
+            this.getActivity(),
+            mTeadsWebView,
+            "27695",
+            TeadsNativeVideo.NativeVideoContainerType.inBoard,
+            this);
 
-        mTeadsNativeVideo.load();
-    }
+    mTeadsNativeVideo.load();
+}
 ```
 
 **Activity** 
 ```java
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        ...
-        mTeadsNativeVideo = new TeadsNativeVideo(
-                this.getActivity(),
-                mTeadsWebView,
-                "27695",
-                TeadsNativeVideo.NativeVideoContainerType.inBoard,
-                this);
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    ...
+    mTeadsNativeVideo = new TeadsNativeVideo(
+            this.getActivity(),
+            mTeadsWebView,
+            "27695",
+            TeadsNativeVideo.NativeVideoContainerType.inBoard,
+            this);
 
-        mTeadsNativeVideo.load();
-    }
+    mTeadsNativeVideo.load();
+}
 ```
 
+When needed or directly after instantiation if the view is ready, load the video : 
+`mTeadsNativeVideo.load();`
 
 For further informations about inBoard and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
 
 
 ### Receiving TeadsNativeVideo Callbacks
 
-`TeadsNativeVideoEventListener` includes a variety of callbacks that you may choose to implement in your view controller. Using these delegate methods, you can be notified of events such as when an ad has successfully loaded, or when the ad is about to present or dismiss a modal view.
+`TeadsNativeVideoEventListener` includes a variety of callbacks that you may choose to implement in your class. Using these delegate methods, you can be notified of events such as when an ad has successfully loaded, or when the ad is about to be expanded or collapsed.
 
-  ```java
+```java
 
 /**
  * Ad event listener for ad action (play, stop, resume, mute, expand, dismiss, ski buttons touch

@@ -119,7 +119,7 @@ Example :
     }
 ```
 
-When needed or directly after instantiation if view is ready, load the video : 
+When needed or directly after instantiation if the view is ready, load the video : 
 `mTeadsNativeVideo.load();`
 
 For further informations about inBoard and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
@@ -127,7 +127,7 @@ For further informations about inBoard and TeadsNativeVideo integration, you can
 
 ### Receiving TeadsNativeVideo Callbacks
 
-`TeadsNativeVideoEventListener` includes a variety of callbacks that you may choose to implement in your view controller. Using these delegate methods, you can be notified of events such as when an ad has successfully loaded, or when the ad is about to present or dismiss a modal view.
+`TeadsNativeVideoEventListener` includes a variety of callbacks that you may choose to implement in your class. Using these delegate methods, you can be notified of events such as when an ad has successfully loaded, or when the ad is about to be expanded or collapsed.
 
   ```java
 
