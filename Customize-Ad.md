@@ -3,7 +3,7 @@
 TeadsConfiguration object is basicly used for the AdPosititon but is more powerfull. 
 
 ###webViewSelector
-*(String)* `teadsConfiguration.webViewSelector` is used for changing the InRead WebView selector so you can display the Ad where after the selector. Set a DOM selector as a String to use it. 
+*(String)* `teadsConfiguration.webViewSelector` is used for changing the InRead WebView selector so you can display the Ad after the selector. Set a DOM selector as a String to use it. 
 *Default selector is calculated by Teads Algorithm.*
 
 Example : 
