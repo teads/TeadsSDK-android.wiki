@@ -62,7 +62,7 @@ When playing video inside ViewPager's fragment (for eg.), you can use an Event B
 
 If you want to deallocate a native video and all its content, you can call `clean` method : all elements related to native video will be cleaned, and if video view has been displayed it will be removed.
 
-**When using an Activity : **
+**When using an Activity :**
 Override onDestroy() method of your Activity
 ```java
 @Override
@@ -73,7 +73,7 @@ public void onDestroy(){
 }
 ```
 
-**When using a Fragment : **
+**When using a Fragment :**
 Override onDestroy() method of your Fragment
 ```java
     @Override
