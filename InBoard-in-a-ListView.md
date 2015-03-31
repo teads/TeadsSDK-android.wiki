@@ -13,7 +13,7 @@ Support : TeadsNativeVideo within a Listview support any ListView with adapter e
 ####Step 1
 The video will be placed in the first list position. If you already have an Listview in your layout, continue. If not, add an ListView and set an id to it. 
 
-**Note:** don't forget to set an adapter to the ListView before instanciating the TeadsNativeVideo.
+**Tip:** don't forget to set an adapter to the ListView before instanciating the TeadsNativeVideo.
 
 
 ####Step 2
