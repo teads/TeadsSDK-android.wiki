@@ -1,5 +1,5 @@
 ###Summary
-- [Display an inBoard in a WebView](#display-an-inboard-in-a-webview)
+- [Display an inBoard in a ListView](#display-an-inboard-in-a-listview)
   - [Step 1](#step-1)
   - [Step 2](#step-2)
   - [Step 3](#step-3)
