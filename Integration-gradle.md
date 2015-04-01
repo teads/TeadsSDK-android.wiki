@@ -77,8 +77,7 @@ The AndroidManifest merger will automaticaly add two activities and three permis
 ```
 
 
-
-    *Note: See [[Optimize your manifest in Good Pratices|Good-Practices]]*
+*Note: See [[Optimize your manifest in Good Pratices|Good-Practices]]*
 
 
 **If your app still run, your good to implement one of our [[Ad Format Types|Ad-Format-Types]]**
