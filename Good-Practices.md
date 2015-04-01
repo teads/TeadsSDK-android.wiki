@@ -1,18 +1,12 @@
 ###Summary
 - [Native video](#native-video)
-  - [Optimize the manifest](#optimize-the-manifest)
   - [Allocate and load a native video](#allocate-and-load-a-native-video)
   - [Track your video ad status](#track-your-video-ad-status)
   - [Pause/resume your video ad](#pauseresume-your-video-ad)
-- [Interstitial (inFlow)](#interstitial-inflow)
-  - [Track your inFlow ad status](#track-your-inflow-ad-status)
+  - [WebView, Scroll and WebViewClient listeners](#webview-scroll-and-webviewclient-listeners)
 - [Clean resources used by an ad](#clean-resources-used-by-an-ad)
 
 ###Native video
-
-
-####Optimize the manifest
-
 
 ####Allocate and load a native video
 
@@ -58,6 +52,134 @@ Example with a Navigation Drawer Toggle. You can call request Resume/Pause whene
 When playing video inside ViewPager's fragment (for eg.), you can use an Event Bus or add listener to the class managing the TeadsNativeVideo to notify the drawer has settled state. 
 
 
+####WebView, Scroll and WebViewClient listeners
+
+**External WebViewClient**
+If you have your own **WebViewClient** setted to the WebView, you have to pass it to the TeadsNativeVideo constructor. you just have to add a Teads Configuration (could be null) and your webViewClient as the two last parameters. 
+
+```java
+    /**
+     * Create a new Teads Ad and prepare view and configuration.
+     * Use this constructor only for inRead and inBoard.
+     *
+     * @param activity the current activity
+     * @param webView Webview to place the Ad in. If it's not an instance of
+     *                TeadsObservableWebView, don't forget to call getWebViewScrollListener() on the right moment.
+     * @param placementId the placement Id
+     * @param nativeVideoContainerType Ad format
+     * @param teadsNativeVideoEventListener (optional) callback listener
+     * @param teadsConfiguration teads settings (Nullable)
+     * @param webViewClient Nullable. WebViewClient to be notified by Teads Client. The original  client will be deleted and replace by Teads Client.
+     */
+    public TeadsNativeVideo(
+            Activity activity,
+            WebView webView,
+            String placementId,
+            NativeVideoContainerType nativeVideoContainerType,
+            TeadsNativeVideoEventListener teadsNativeVideoEventListener,
+            TeadsConfiguration teadsConfiguration,
+            @Nullable WebViewClient webViewClient);
+```
+
+
+**WebViewClient listener**
+If you need implementation of your WebView did not support `WebView.setWebViewClient(WebViewClient)`, as the Scroll Listener, you can delegate the TeadsNativeVideo necessary event to the correct listener. 
+
+In your WebViewClient, override or complete the following methods : 
+```java
+  @Override
+  public boolean shouldOverrideUrlLoading(WebView view, String url) {
+      if(mTeadsNativeVideo.getWebViewClientListener() != null){
+          mTeadsNativeVideo.getWebViewClientListener().shouldOverrideUrlLoading(view, url);
+      }
+      return false;
+  }
+
+  @Override
+  public void onPageFinished(WebView view, String url) {
+      if(mTeadsNativeVideo.getWebViewClientListener() != null){
+          mTeadsNativeVideo.getWebViewClientListener().onPageFinished(view, url);
+      }
+  }
+```
+
+The main part is to call `mTeadsNativeVideo.getWebViewClientListener().shouldOverrideUrlLoading(view, url);` and `mTeadsNativeVideo.getWebViewClientListener().onPageFinished(view, url);`. **If you don't call this methods, you video will not be shawn.**
+
+To instanciate the TeadsNativeVideo with your own WebView, you have to use this constructor:
+```java
+    /**
+     * Create a new Teads Ad and prepare view and configuration.
+     * Use this constructor only for inRead and inBoard.
+     *
+     * @param activity the current activity
+     * @param webView Webview to place the Ad in. If it's not an instance of
+     *                TeadsObservableWebView, don't forget to call getWebViewScrollListener() on the right moment.
+     * @param placementId the placement Id
+     * @param nativeVideoContainerType Ad format
+     * @param teadsNativeVideoEventListener (optional) callback listener
+     * @param teadsConfiguration teads settings (Nullable)
+     * @param webViewClient Nullable. WebViewClient to be notified by Teads Client. The original  client will be deleted and replace by Teads Client.
+     */
+    public TeadsNativeVideo(
+            Activity activity,
+            WebView webView,
+            String placementId,
+            NativeVideoContainerType nativeVideoContainerType,
+            TeadsNativeVideoEventListener teadsNativeVideoEventListener,
+            TeadsConfiguration teadsConfiguration,
+            @Nullable WebViewClient webViewClient);
+```
+
+
+**WebView scroll listener**
+The default constructor for inRead/inBoard in a WebView need that you use a `TeadsObservableWebView`. If you can't use the `TeadsObservableWebView`, you have to call listener to `TeadsNativeVideo` to delegate scroll event: 
+
+Override `public void onScroll(int l, int t)` and call `mTeadsNativeVideo.getWebViewScrollListener().onScroll(l, t);` as in this example : 
+
+```java
+
+    ((YourObservableWebView)mViewGroup).setOnScrollChangedCallback(new YourObservableWebView.OnScrollChangedCallback() {
+        @Override
+        public void onScroll(int l, int t) {
+            if (mTeadsNativeVideo.getWebViewScrollListener() != null) {
+                mTeadsNativeVideo.getWebViewScrollListener().onScroll(l, t);
+            }
+
+        }
+    });
+
+```
+
+**If you don't call `mTeadsNativeVideo.getWebViewScrollListener().onScroll(l, t);` no Ad will be displayed.**
+
+To instanciate the TeadsNativeVideo without a TeadsObservableWebView, use this constructor : 
+```java
+    /**
+     * Create a new Teads Ad and prepare view and configuration.
+     * Use this constructor only for inRead and inBoard.
+     *
+     * @param activity the current activity
+     * @param webView Webview to place the Ad in. If it's not an instance of
+     *                TeadsObservableWebView, don't forget to call getWebViewScrollListener() on the right moment.
+     * @param placementId the placement Id
+     * @param nativeVideoContainerType Ad format
+     * @param teadsNativeVideoEventListener (optional) callback listener
+     * @param teadsConfiguration teads settings (Nullable)
+     * @param webViewClient Nullable. WebViewClient to be notified by Teads Client. The original  client will be deleted and replace by Teads Client.
+     */
+    public TeadsNativeVideo(
+            Activity activity,
+            WebView webView,
+            String placementId,
+            NativeVideoContainerType nativeVideoContainerType,
+            TeadsNativeVideoEventListener teadsNativeVideoEventListener,
+            TeadsConfiguration teadsConfiguration,
+            @Nullable WebViewClient webViewClient);
+```
+
+
+
+
 ###Clean resources used by an ad
 
 If you want to deallocate a native video and all its content, you can call `clean` method : all elements related to native video will be cleaned, and if video view has been displayed it will be removed.
@@ -83,3 +205,5 @@ Override onDestroy() method of your Fragment
         // could be mTeadsInterstitial.clean();
     }
 ```
+
+
