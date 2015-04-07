@@ -1,0 +1,38 @@
+### Install the SDK using a Library project
+
+The Teads SDK is available in a library project available here. 
+
+**Setup**
+1. Download and unzip the library project you've just downloaded
+2. **Import** the project in your workspace (*File>import*)
+3. Add **AppCompat v7 dependencies** to the Teads Library Project : *Right-Click on the library>Configure>Android>Add>AppCompatv7*
+4. As step 3, add the library project as a library on your main project
+5. If not already done, add Google Play Services on your main project. See https://developer.android.com/google/play-services/setup.html#Setup See Using Eclipse with ADT
+6. **Complete your Android Manifest**
+
+    Add the following permissions
+    `<uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />`
+
+    Add the following activities as a child of the `<application>` element: 
+    `
+    <activity
+        android:name="tv.teads.sdk.adContainer.activity.FullscreenActivity"
+        android:configChanges="keyboardHidden|orientation|screenSize"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AppCompat.NoActionBar"
+        android:hardwareAccelerated="true">
+    </activity>
+
+    <activity
+        android:name="tv.teads.sdk.adContainer.activity.BrowserActivity"
+        android:theme="@style/Theme.AppCompat"
+        android:configChanges="orientation|keyboardHidden|screenSize" >
+    </activity>`
+
+    
+*Note: See [[Optimize your manifest in Good Pratices|Good-Practices]]*
+
+
+**If your app still run, your good to implement one of our [[Ad Format Types|Ad-Format-Types]]**

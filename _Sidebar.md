@@ -4,7 +4,7 @@
 
 **[[Integration|Integration]]**
   -  [[Gradle setup|Integration-gradle]]
-  -  [[.jar setup|Integration-jar]]
+  -  [[Library project setup|Integration-project]]
 
 **[[Ad Format Types|Ad-format-types]]**
   - Native video
