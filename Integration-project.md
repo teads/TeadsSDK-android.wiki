@@ -18,7 +18,7 @@ The Teads SDK is available in a library project available [here](https://github.
 
 4. As step 3, add this **library project** as a library on your main project
 
-5. If not already done, add Google Play Services on your main project. See https://developer.android.com/google/play-services/setup.html#Setup See Using Eclipse with ADT
+5. If not already done, add Google Play Services on your main project. See [Play Services Official setup](https://developer.android.com/google/play-services/setup.html#Setup) Select *Using Eclipse with ADT*
 6. **Complete your Android Manifest**
 
     Add the following permissions
