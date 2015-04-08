@@ -2,21 +2,30 @@
 
 The Teads SDK is available in a library project available here. 
 
-**Setup**
+#### Setup using Eclipse
+
 1. Download and unzip the library project you've just downloaded
-2. **Import** the project in your workspace (*File>import*)
-3. Add **AppCompat v7 dependencies** to the Teads Library Project : *Right-Click on the library>Configure>Android>Add>AppCompatv7*
-4. As step 3, add the library project as a library on your main project
+
+2. **Import** the project in your workspace (*File>Import*)
+
+3. Add **AppCompat v7 dependencies** to the Teads Library Project : *Right-Click on the library>Configure>Android>Add>AppCompat v7*
+
+4. As step 3, add this **library project** as a library on your main project
+
 5. If not already done, add Google Play Services on your main project. See https://developer.android.com/google/play-services/setup.html#Setup See Using Eclipse with ADT
 6. **Complete your Android Manifest**
 
     Add the following permissions
-    `<uses-permission android:name="android.permission.INTERNET" />
+
+    ```xml
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />`
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    ```
 
     Add the following activities as a child of the `<application>` element: 
-    `
+    
+    ```xml
     <activity
         android:name="tv.teads.sdk.adContainer.activity.FullscreenActivity"
         android:configChanges="keyboardHidden|orientation|screenSize"
@@ -29,8 +38,8 @@ The Teads SDK is available in a library project available here.
         android:name="tv.teads.sdk.adContainer.activity.BrowserActivity"
         android:theme="@style/Theme.AppCompat"
         android:configChanges="orientation|keyboardHidden|screenSize" >
-    </activity>`
-
+    </activity>
+    ```
     
 *Note: See [[Optimize your manifest in Good Pratices|Good-Practices]]*
 
