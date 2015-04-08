@@ -1,6 +1,12 @@
 ### Install the SDK using a Library project
 
+
 The Teads SDK is available in a library project available [here](https://github.com/teads/TeadsSDK-android/releases/download/v1.0.8/teads-sdk-1.0.8.zip). 
+###Summary
+- [Setup using Eclipse](#setup-using-eclipse)
+- [Setup using Android Studio](#setup-using-android-studio)
+
+
 
 #### Setup using Eclipse
 
@@ -43,5 +49,6 @@ The Teads SDK is available in a library project available [here](https://github.
     
 *Note: See [[Optimize your manifest in Good Pratices|Good-Practices]]*
 
-
 **If your app still run, your good to implement one of our [[Ad Format Types|Ad-Format-Types]]**
+
+#### Setup using Android Studio
