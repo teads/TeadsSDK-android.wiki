@@ -7,7 +7,7 @@ The Teads SDK is available in a library project available [here](https://github.
 - [Setup using Android Studio](#setup-using-android-studio)
 
 
-
+-----------------------
 #### Setup using Eclipse
 
 1. Download and unzip the library project you've just downloaded
@@ -46,9 +46,48 @@ The Teads SDK is available in a library project available [here](https://github.
         android:configChanges="orientation|keyboardHidden|screenSize" >
     </activity>
     ```
-    
+
+-----------------------
+
+
+#### Setup using Android Studio
+
+It's not possible to use the library project in Android Studio. If you don't wan't to add the dependencies with gradle `'tv.teads.sdk:androidsdk:1.0.8@aar'`, You can still use the `aar` that you can found on Bintray, select version and download the `aar` in your project libs folder ([example](https://bintray.com/teads/TeadsSDK-android/AndroidSDK/1.0.8/view#files)). 
+
+To use the `aar`, add the following code to your app `build.gradle`
+```groovy
+android {
+    ...
+    packagingOptions {
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/LICENSE'
+    }
+}
+
+repositories {
+   flatDir {
+       dirs 'libs'
+   }
+}
+
+dependencies {
+
+    compile 'com.google.android.gms:play-services:7.0.0'
+    compile 'com.loopj.android:android-async-http:1.4.6'
+    compile 'com.fasterxml.jackson.core:jackson-core:2.5.1'
+    compile 'com.fasterxml.jackson.core:jackson-databind:2.5.1'
+    compile 'com.squareup.picasso:picasso:2.5.0'
+    ...
+    compile 'tv.teads.sdk:androidsdk:1.0.8@aar'
+}
+```
+By adding the tv.teads.sdk dependencies refering to a local aar, it will not add teads sdk dependencies, so you have to add it in your own gradle. 
+This method is very closed to the [gradle setup](https://github.com/teads/TeadsSDK-android/wiki/Integration-gradle), and **you should think deeply before using this solution.** 
+
+
+-----------------------
+
+
 *Note: See [[Optimize your manifest in Good Pratices|Good-Practices]]*
 
 **If your app still run, your good to implement one of our [[Ad Format Types|Ad-Format-Types]]**
-
-#### Setup using Android Studio
