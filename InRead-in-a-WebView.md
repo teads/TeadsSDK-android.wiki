@@ -113,7 +113,9 @@ protected void onCreate(Bundle savedInstanceState) {
 When needed or directly after instantiation if the view is ready, load the video : 
 `mTeadsNativeVideo.load();`
 
-For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
+**For :**
+- advanced technics with WebView, [[go to Advanced WebView|Advanced-WebView]].
+- further informations about inRead and TeadsNativeVideo integration, [[go to Good Practices|Good-Practices]].
 
 
 ### Receiving TeadsNativeVideo Callbacks

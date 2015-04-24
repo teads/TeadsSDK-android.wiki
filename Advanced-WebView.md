@@ -1,0 +1,248 @@
+###Summary
+- [External WebViewClient](#external-webviewclient)
+- [WebViewClient listener](#webviewclient-listener)
+- [WebView scroll listener](#webview-scroll-listener)
+- [Delegate events via JavascriptInterface](#delegate-events-via-javascriptinterface)
+
+###Advanced WebView
+
+Due to the possibility of implementation of the WebView, we have expose inner interface to allow you to keep you're own implementation of you're WebView and use the Teads SDK. 
+
+Each case will go deeper in the implementation, we recommend to use each case only if necessary. 
+
+
+####External WebViewClient
+If you have your own **WebViewClient** setted to the WebView, you have to pass it to the TeadsNativeVideo constructor. you just have to add a Teads Configuration (could be null) and your webViewClient as the two last parameters. 
+
+```java
+    /**
+     * Create a new Teads Ad and prepare view and configuration.
+     * Use this constructor only for inRead and inBoard.
+     *
+     * @param activity the current activity
+     * @param webView Webview to place the Ad in. If it's not an instance of
+     *                TeadsObservableWebView, don't forget to call getWebViewScrollListener() on the right moment.
+     * @param placementId the placement Id
+     * @param nativeVideoContainerType Ad format
+     * @param teadsNativeVideoEventListener (optional) callback listener
+     * @param teadsConfiguration teads settings (Nullable)
+     * @param webViewClient Nullable. WebViewClient to be notified by Teads Client. The original  client will be deleted and replace by Teads Client.
+     */
+    public TeadsNativeVideo(
+            Activity activity,
+            WebView webView,
+            String placementId,
+            NativeVideoContainerType nativeVideoContainerType,
+            TeadsNativeVideoEventListener teadsNativeVideoEventListener,
+            TeadsConfiguration teadsConfiguration,
+            @Nullable WebViewClient webViewClient);
+```
+
+
+####WebViewClient listener
+If you need implementation of your WebView did not support `WebView.setWebViewClient(WebViewClient)`, as the Scroll Listener, you can delegate the TeadsNativeVideo necessary event to the correct listener. 
+
+In your WebViewClient, override or complete the following methods : 
+```java
+  @Override
+  public boolean shouldOverrideUrlLoading(WebView view, String url) {
+      if(mTeadsNativeVideo.getWebViewClientListener() != null){
+          mTeadsNativeVideo.getWebViewClientListener().shouldOverrideUrlLoading(view, url);
+      }
+      return false;
+  }
+
+  @Override
+  public void onPageFinished(WebView view, String url) {
+      if(mTeadsNativeVideo.getWebViewClientListener() != null){
+          mTeadsNativeVideo.getWebViewClientListener().onPageFinished(view, url);
+      }
+  }
+```
+
+The main part is to call `mTeadsNativeVideo.getWebViewClientListener().shouldOverrideUrlLoading(view, url);` and `mTeadsNativeVideo.getWebViewClientListener().onPageFinished(view, url);`. **If you don't call this methods, you video will not be shawn.**
+
+To instanciate the TeadsNativeVideo with your own WebView, you have to use this constructor:
+```java
+    /**
+     * Create a new Teads Ad and prepare view and configuration.
+     * Use this constructor only for inRead and inBoard.
+     *
+     * @param activity the current activity
+     * @param webView Webview to place the Ad in. If it's not an instance of
+     *                TeadsObservableWebView, don't forget to call getWebViewScrollListener() on the right moment.
+     * @param placementId the placement Id
+     * @param nativeVideoContainerType Ad format
+     * @param teadsNativeVideoEventListener (optional) callback listener
+     * @param teadsConfiguration teads settings (Nullable)
+     * @param webViewClient Nullable. WebViewClient to be notified by Teads Client. The original  client will be deleted and replace by Teads Client.
+     */
+    public TeadsNativeVideo(
+            Activity activity,
+            WebView webView,
+            String placementId,
+            NativeVideoContainerType nativeVideoContainerType,
+            TeadsNativeVideoEventListener teadsNativeVideoEventListener,
+            TeadsConfiguration teadsConfiguration,
+            @Nullable WebViewClient webViewClient);
+```
+
+
+####WebView scroll listener
+The default constructor for inRead/inBoard in a WebView need that you use a `TeadsObservableWebView`. If you can't use the `TeadsObservableWebView`, you have to call listener to `TeadsNativeVideo` to delegate scroll event: 
+
+Override `public void onScroll(int l, int t)` and call `mTeadsNativeVideo.getWebViewScrollListener().onScroll(l, t);` as in this example : 
+
+```java
+
+    ((YourObservableWebView)mViewGroup).setOnScrollChangedCallback(new YourObservableWebView.OnScrollChangedCallback() {
+        @Override
+        public void onScroll(int l, int t) {
+            if (mTeadsNativeVideo.getWebViewScrollListener() != null) {
+                mTeadsNativeVideo.getWebViewScrollListener().onScroll(l, t);
+            }
+
+        }
+    });
+
+```
+
+**If you don't call `mTeadsNativeVideo.getWebViewScrollListener().onScroll(l, t);` no Ad will be displayed.**
+
+To instanciate the TeadsNativeVideo without a TeadsObservableWebView, use this constructor : 
+```java
+    /**
+     * Create a new Teads Ad and prepare view and configuration.
+     * Use this constructor only for inRead and inBoard.
+     *
+     * @param activity the current activity
+     * @param webView Webview to place the Ad in. If it's not an instance of
+     *                TeadsObservableWebView, don't forget to call getWebViewScrollListener() on the right moment.
+     * @param placementId the placement Id
+     * @param nativeVideoContainerType Ad format
+     * @param teadsNativeVideoEventListener (optional) callback listener
+     * @param teadsConfiguration teads settings (Nullable)
+     * @param webViewClient Nullable. WebViewClient to be notified by Teads Client. The original  client will be deleted and replace by Teads Client.
+     */
+    public TeadsNativeVideo(
+            Activity activity,
+            WebView webView,
+            String placementId,
+            NativeVideoContainerType nativeVideoContainerType,
+            TeadsNativeVideoEventListener teadsNativeVideoEventListener,
+            TeadsConfiguration teadsConfiguration,
+            @Nullable WebViewClient webViewClient);
+```
+
+
+
+####Delegate events via JavascriptInterface
+If you want to pass events from WebView to Android native code, you have to register a JavascriptInterface. In some case (eg. crossplatform app with WebView), the Teads SDK cannot register the Interface. The result will be that any format will not be displayed. Is this case you have to delegate events to Teads SDK. 
+
+1. To intercept javascript events, register an inteface with `TeadsSDK` name. 
+    ```java
+    mWebView.addJavascriptInterface(this, "TeadsSDK");
+    ```
+
+2. Implement TeadsJavascriptInterface, and passed it to the first parameter of `addJavascriptInterface` (see full example below).
+    
+3. Call on each Overriden methods `mTeadsNativeVideo.getTeadsJavascriptInterface().methodsName();` and replace `methodsName` by the overriden method name. 
+
+    **Full example :**
+    ```java
+    public class YourActivity extends Activity implements TeadsJavascriptInterface {
+
+        ...
+
+        WebView mWebView;
+        TeadsNativeVideo mTeadsNativeVideo;
+        ...
+
+
+        /**
+        * - Callback invoked by teads js when lib is injected and ready for processing.
+        */
+        @Override
+        @JavascriptInterface
+        public void onTeadsJsLibReady(){
+            mWebView.getActivity().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    mTeadsNativeVideo.getTeadsJavascriptInterface().onTeadsJsLibReady();
+                }
+            });
+        }
+
+        /**
+        * - Called when the HTML placeholder has been inserted into DOM
+        *
+        * - @param top pixel value (web)
+        * - @param left pixel value (web)
+        * - @param bottom pixel value (web)
+        * - @param right pixel value (web)
+        * - @param pixelRatio corresponding to screen ratio
+        */
+        @Override
+        @JavascriptInterface
+        public void onInitialContainerPosition(int top, int left,
+                                               int bottom, int right,
+                                               float pixelRatio){
+            mWebView.getActivity().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    mTeadsNativeVideo.getTeadsJavascriptInterface().onInitialContainerPosition(top, left, bottom, right, pixelRatio);
+                }
+            });
+
+        }
+
+        @Override
+        @JavascriptInterface
+        public void onPlaceholderOffsetComputed(int position){
+            mWebView.getActivity().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    mTeadsNativeVideo.getTeadsJavascriptInterface().onPlaceholderOffsetComputed();
+                }
+            });
+
+        }
+
+        @Override
+        @JavascriptInterface
+        public void onPlaceholderStartShow(){
+            mWebView.getActivity().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    mTeadsNativeVideo.getTeadsJavascriptInterface().onPlaceholderStartShow();
+                }
+            });
+
+        }
+
+        @Override
+        @JavascriptInterface
+        public void onPlaceholderStartHide(){
+            mWebView.getActivity().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    mTeadsNativeVideo.getTeadsJavascriptInterface().onPlaceholderStartHide();
+                }
+            });
+
+        }
+
+        @Override
+        @JavascriptInterface
+        public void handleNoSlotAvailable(){
+            mWebView.getActivity().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    mTeadsNativeVideo.getTeadsJavascriptInterface().handleNoSlotAvailable();
+                }
+            });
+
+        }
+
+    }
+    ```
