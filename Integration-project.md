@@ -1,7 +1,7 @@
 ### Install the SDK using a Library project
 
 
-The Teads SDK is available in a library project available [here](https://github.com/teads/TeadsSDK-android/releases/download/v1.0.8/teads-sdk-1.0.8.zip). 
+The Teads SDK is available in a library project available [here](https://github.com/teads/TeadsSDK-android/releases/download/v1.1.1/teads-sdk-1.1.1.zip). 
 ###Summary
 - [Setup using Eclipse](#setup-using-eclipse)
 - [Setup using Android Studio](#setup-using-android-studio)
@@ -33,16 +33,16 @@ The Teads SDK is available in a library project available [here](https://github.
     
     ```xml
     <activity
-        android:name="tv.teads.sdk.adContainer.activity.FullscreenActivity"
+        android:name=".adContainer.activity.FullscreenActivity"
         android:configChanges="keyboardHidden|orientation|screenSize"
-        android:label="@string/app_name"
-        android:theme="@style/Theme.AppCompat.NoActionBar"
+        android:label="@string/teads_app_name"
+        android:theme="@style/teads_NoActionBar"
         android:hardwareAccelerated="true">
     </activity>
 
     <activity
         android:name="tv.teads.sdk.adContainer.activity.BrowserActivity"
-        android:theme="@style/Theme.AppCompat"
+        android:theme="@style/teads_NoActionBar"
         android:configChanges="orientation|keyboardHidden|screenSize" >
     </activity>
     ```
@@ -52,7 +52,7 @@ The Teads SDK is available in a library project available [here](https://github.
 
 #### Setup using Android Studio
 
-It's not possible to use the library project in Android Studio. If you don't wan't to add the dependencies with gradle `'tv.teads.sdk:androidsdk:1.0.8@aar'`, You can still use the `aar` that you can found on Bintray, select version and download the `aar` in your project libs folder ([example](https://bintray.com/teads/TeadsSDK-android/AndroidSDK/1.0.8/view#files)). 
+It's not possible to use the library project in Android Studio. If you don't wan't to add the dependencies with gradle `'tv.teads.sdk:androidsdk:1.1.1@aar'`, You can still use the `aar` that you can found on Bintray, select version and download the `aar` in your project libs folder ([example](https://bintray.com/teads/TeadsSDK-android/AndroidSDK/1.1.1/view#files)). 
 
 To use the `aar`, add the following code to your app `build.gradle`
 ```groovy
@@ -78,7 +78,7 @@ dependencies {
     compile 'com.fasterxml.jackson.core:jackson-databind:2.5.1'
     compile 'com.squareup.picasso:picasso:2.5.0'
     ...
-    compile 'tv.teads.sdk:androidsdk:1.0.8@aar'
+    compile 'tv.teads.sdk:androidsdk:1.1.1@aar'
 }
 ```
 By adding the tv.teads.sdk dependencies refering to a local aar, it will not add teads sdk dependencies, so you have to add it in your own gradle. 

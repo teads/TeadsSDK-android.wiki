@@ -14,7 +14,7 @@ In your IDE :
 
 3. Add the SDK dependencies in the `dependencies` part, which should be containing `compile fileTree(dir: 'libs', include: ['*.jar'])` : 
     ```groovy
-    compile ('tv.teads.sdk:androidsdk:1.0.8@aar') {
+    compile ('tv.teads.sdk:androidsdk:1.1.1@aar') {
         transitive = true;
     }
     ```
@@ -60,18 +60,18 @@ The AndroidManifest merger will automaticaly add two activities and three permis
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
     <application android:allowBackup="true" android:label="@string/app_name">
-
+    
         <activity
             android:name=".adContainer.activity.FullscreenActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:label="@string/teads_app_name"
+            android:theme="@style/teads_NoActionBar"
             android:hardwareAccelerated="true">
         </activity>
 
         <activity
             android:name="tv.teads.sdk.adContainer.activity.BrowserActivity"
-            android:theme="@style/Theme.AppCompat"
+            android:theme="@style/teads_NoActionBar"
             android:configChanges="orientation|keyboardHidden|screenSize" >
         </activity>
 
@@ -126,7 +126,7 @@ dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
 
     // Teads SDK
-    compile ('tv.teads.sdk:androidsdk:1.0.8@aar') {
+    compile ('tv.teads.sdk:androidsdk:1.1.1@aar') {
         transitive = true;
     }
 }
