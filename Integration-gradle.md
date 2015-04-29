@@ -14,7 +14,7 @@ In your IDE :
 
 3. Add the SDK dependencies in the `dependencies` part, which should be containing `compile fileTree(dir: 'libs', include: ['*.jar'])` : 
     ```groovy
-    compile ('tv.teads.sdk:androidsdk:1.1.2@aar') {
+    compile ('tv.teads.sdk:androidsdk:1.1.3@aar') {
         transitive = true;
     }
     ```
@@ -126,7 +126,7 @@ dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
 
     // Teads SDK
-    compile ('tv.teads.sdk:androidsdk:1.1.2@aar') {
+    compile ('tv.teads.sdk:androidsdk:1.1.3@aar') {
         transitive = true;
     }
 }
