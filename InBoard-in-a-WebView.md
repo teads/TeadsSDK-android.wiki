@@ -120,7 +120,6 @@ When needed or directly after instantiation if the view is ready, load the video
 `TeadsNativeVideoEventListener` includes a variety of callbacks that you may choose to implement in your class. Using these delegate methods, you can be notified of events such as when an ad has successfully loaded, or when the ad is about to be expanded or collapsed.
 
 ```java
-
 /**
  * Ad event listener for ad action (play, stop, resume, mute, expand, dismiss, ski buttons touch
  *
@@ -132,7 +131,7 @@ public interface TeadsNativeVideoEventListener {
      * NativeVideo did failed loading
      * @param error the error dispatched
      */
-    void didFailLoading(TeadsError error);
+    void nativeVideoDidFailLoading(TeadsError error);
 
     /**
      * NativeVideo will load
@@ -190,9 +189,9 @@ public interface TeadsNativeVideoEventListener {
     void nativeVideoDidOpenInternalBrowser();
 
     /**
-     * NativeVideo did click for closing browser
+     * NativeVideo did click for closing teads_browser
      */
-    void nativeVideoDidClickBrowserClosed();
+    void nativeVideoDidClickBrowserClose();
 
     /**
      * NativeVideo will be expanded to full screen
@@ -207,12 +206,12 @@ public interface TeadsNativeVideoEventListener {
     /**
      * NativeVideo will close (dismiss)
      */
-    void nativeVideoWillDismiss();
+    void nativeVideoWillDismissFullscreen();
 
     /**
      * NativeVideo has been closed
      */
-    void nativeVideoDidDismiss();
+    void nativeVideoDidDismissFullscreen();
 
     /**
      * NativeVideo Skip Button's was pressed/touched
@@ -243,5 +242,10 @@ public interface TeadsNativeVideoEventListener {
      * NativeVideo has been collapsed (no height)
      */
     void nativeVideoDidCollapse();
+
+    /**
+     * NativeVideo has been cleaned
+     */
+    void nativeVideoDidClean();
 }
   ```
