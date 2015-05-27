@@ -14,9 +14,9 @@ Teads SDK offers you the possibility to preload ads whenever you want, and use t
 ###Restrictions
 <u>**Quantity limit**</u>
 
-In Teads Ad Factory, the limit is up to **10 ad preloaded**.
+In Teads Ad Factory, the limit is up to **10 preloaded ads**.
 
-This means you can preload **in Teads Ad Factory** a maximum of 10 native videos and/or fullscreen videos with their PIDs. 
+This means you can preload **in Teads Ad Factory** a maximum of 10 native videos and/or interstitial videos with their PIDs. 
 
 - You can load a `PlacementAdType.PlacementAdTypeInterstitial` and a `PlacementAdType.PlacementAdTypeInterstitial.PlacementAdTypeNativeVideo` with the same PID. 
 - Loading ads count in the limit. 
