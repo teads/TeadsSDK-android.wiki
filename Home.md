@@ -17,7 +17,7 @@
     -  [[inSwipe|inSwipe]]
   -  [[Interstitial (inFlow)|Interstitial]]
 
-### [[Ad Preloading (planned in v1.2.0)|Ad-Preloading]]
+### [[Ad Preloading|Ad-Preloading]]
 
 ### [[Customize ad display|Customize-Ad]]
 

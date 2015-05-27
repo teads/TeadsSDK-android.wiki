@@ -13,7 +13,7 @@
     - [[inSwipe|inSwipe]]
   - [[Interstitial (inFlow)|Interstitial]]
 
-**[[Ad Preloading (planned)|Ad-Preloading]]**
+**[[Ad Preloading|Ad-Preloading]]**
 
 **[[Customize ad display|Customize-Ad]]**
 
