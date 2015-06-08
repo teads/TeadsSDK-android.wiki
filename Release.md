@@ -40,4 +40,4 @@ Here is the proguard configuration needed if you are planning to release your ap
     public *;
 }
 
-``
+```
