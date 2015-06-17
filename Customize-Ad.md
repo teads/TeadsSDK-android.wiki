@@ -65,10 +65,10 @@ Usage example in fragment with an inRead in a ListView:
 
 As you can read, the **TeadsNativeVideo instance is stored in the Activity**. This is usefull when using a **ViewPager**. When swiping between page, there is 3 fragments instanciated/created : the current displayed, the one on left and the one on right. The second on left or on right is destroyed, so when user will swipe back to an old one, the TeadsNativeVideo will be gone. To prevent this, we store the Ad instance in the Activity and get the instance in the Fragment. When fragment view is recreated, we call `.onViewRecreated(mListView)` and the Teads SDK will restore the view to his last state. 
 
-Do'nt hesitate to use the [[contact page|Contacts-and-useful-information]] if you need more explanation. 
+Don't hesitate to use the [[contact page|Contacts-and-useful-information]] if you need more explanation. 
 
 ###actionBarBackgroundDrawable
-When the Teads Internal Browser is displayed, the Browser ActionBar background is black. To change this, you can set a Drawable to display the right color/image you want.
+When the Teads Internal Browser is displayed, the browser ActionBar background is black. To change this, you can set a Drawable to display the right color/image you want.
 
 Example using a defined Color resource: 
 
