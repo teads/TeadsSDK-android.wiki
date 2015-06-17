@@ -18,11 +18,10 @@
     -  [[inSwipe|inSwipe]]
   -  [[Interstitial (inFlow)|Interstitial]]
 
-### [[Ad Preloading|Ad-Preloading]]
-
-### [[Customize ad display|Customize-Ad]]
-
-### [[Advanced WebView|Advanced-WebView]]
+### Advanced
+  - [[Ad Preloading|Ad-Preloading]]
+  - [[Customize ad display|Customize-Ad]]
+  - [[Advanced WebView|Advanced-WebView]]
 
 ### [[Good Practices|Good-Practices]]
 
