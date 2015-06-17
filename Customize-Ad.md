@@ -1,4 +1,4 @@
-##Customize the Ad display to match your app style
+##Customize the Ad to match your app style and your need
 
 TeadsConfiguration object is basicly used for the AdPosititon but is more powerfull. 
 
@@ -77,3 +77,13 @@ Example using a defined Color resource:
     config.actionBarBackgroundDrawable =
             new ColorDrawable(getActivity().getResources().getColor(R.color.primaryDarkDef));
 ```
+
+###scrollTargetView (only for inRead/inBoard in a WebView)
+Be referencing a ViewGroup to `scrollTargetView`, `ACTION_MOVE` event from the Ad is also repercuted to the `scrollTargetView`. This is usefull when you do not want to move the webview when the ad is moved (because the WebView is set to height : `wrap_content` for example) but another view like a parent ScrollView. 
+
+```java
+    TeadsConfiguration config = new TeadsConfiguration();
+    config.scrollTargetView = (ScrollView) findViewById(R.id.scrollView);
+```
+
+
