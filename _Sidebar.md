@@ -14,7 +14,7 @@
     - [[inSwipe|inSwipe]]
   - [[Interstitial (inFlow)|Interstitial]]
 
-**Advanced**
+**Advanced**    
   - [[Ad Preloading|Ad-Preloading]]
   - [[Customize ad display|Customize-Ad]]
   - [[Advanced WebView|Advanced-WebView]]
