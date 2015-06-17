@@ -18,6 +18,7 @@
   - [[Ad Preloading|Ad-Preloading]]
   - [[Customize ad display|Customize-Ad]]
   - [[Advanced WebView|Advanced-WebView]]
+  - [[Proguard|Proguard]]
 
 **[[Good Practices|Good-Practices]]**
 
