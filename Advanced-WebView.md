@@ -4,6 +4,7 @@
 - [WebView scroll listener](#webview-scroll-listener)
 - [Delegate events via JavascriptInterface](#delegate-events-via-javascriptinterface)
 - [Custom scrollable view](#custom-scrollable-view)
+- [Parent view](#parent-view)
 
 ###Advanced WebView
 
@@ -250,3 +251,6 @@ If you want to pass events from WebView to Android native code, you have to regi
 
 ####Custom scrollable view
 In some more complexe view hierarchy, the view that should be move when the Ad is beeing moved (onTouchEvent ACTION_MOVE) is **not** the given webview. The Teads SDK should prevent a view that the ad is moving/scrolling. In this case you can pass a ViewGroup so we send event to it rather than to the WebView. See [[scrollTargetView|Customize-Ad#scrolltargetview-only-for-inreadinboard-in-a-webview]]
+
+####Parent view
+If you are using a WebView in a ScrollView (for example, could be other view types), the automatic insertion could not work properly. In this case, the view will not scroll as it should and should be inserted as a direct child as the ScrollView. To do this, see [[insertionParent|Customize-Ad#insertionParent]]

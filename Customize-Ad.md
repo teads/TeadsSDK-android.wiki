@@ -1,6 +1,16 @@
 ##Customize the Ad to match your app style and your need
 
-TeadsConfiguration object is basicly used for the AdPosititon but is more powerfull. 
+TeadsConfiguration object is basically used for the AdPosititon but is more powerfull. 
+
+###Summary
+- [webViewSelector](#webviewselector)
+- [adPosition](#adposition)
+- [activityTransition](#activitytransition)
+- [persistentView](#persistentview)
+- [actionBarBackgroundDrawable](#actionbarbackgrounddrawable)
+- [scrollTargetView](#scrolltargetview-only-for-inreadinboard-in-a-webview)
+- [insertionParent](#insertionparent)
+
 
 ###webViewSelector
 *(String)* `teadsConfiguration.webViewSelector` is used for changing the InRead WebView selector so you can display the Ad after the selector. Set a DOM selector as a String to use it. 
@@ -84,6 +94,16 @@ Be referencing a ViewGroup to `scrollTargetView`, `ACTION_MOVE` event from the A
 ```java
     TeadsConfiguration config = new TeadsConfiguration();
     config.scrollTargetView = (ScrollView) findViewById(R.id.scrollView);
+```
+
+
+###insertionParent
+**Only for WebView inRead/inBoard**
+Setting a `ViewGroup` to `insertionParent` will result in adding the Teads Ad View directly inside the this view. This is recommanded when the WebView is wrapped inside other scrollable view. The view supplied should be an RelativeLayout/FrameLayout or other view type where the position of view inside is not fixed (as in LinearLayout where all are stacked one after the other).
+
+```java
+    TeadsConfiguration config = new TeadsConfiguration();
+    teadsConfig.insertionParent = (ViewGroup) findViewById(R.id.article_root);
 ```
 
 

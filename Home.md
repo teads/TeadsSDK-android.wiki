@@ -20,7 +20,7 @@
 
 ### Advanced
   - [[Ad Preloading|Ad-Preloading]]
-  - [[Customize ad display|Customize-Ad]]
+  - [[Customize ad|Customize-Ad]]
   - [[Advanced WebView|Advanced-WebView]]
   - [[Proguard|Proguard]]
 
