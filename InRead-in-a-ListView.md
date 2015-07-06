@@ -117,6 +117,8 @@ protected void onCreate(Bundle savedInstanceState) {
 When needed or directly after instantiation if the view is ready, load the video : 
 `mTeadsNativeVideo.load();`
 
+**Be aware** that if you use `yourAdapter.getItem(position)`, the result could **not** be correct. So you should always use the `listView.getAdapter()` each time. 
+
 For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
 
 
