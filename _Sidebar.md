@@ -12,7 +12,7 @@
     - [[inRead|inRead]]
     - [[inBoard|inBoard]]
     - [[inSwipe|inSwipe]]
-    - [[TeadsNativeVideoCallbacks|TeadsNativeVideoCallbacks]]
+    - [[NativeVideoCallbacks|TeadsNativeVideoCallbacks]]
   - [[Interstitial (inFlow)|Interstitial]]
 
 **Advanced**    
