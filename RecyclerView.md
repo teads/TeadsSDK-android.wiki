@@ -7,9 +7,9 @@ RecyclerView is "a flexible view for providing a limited window into a large dat
 You have to choice to use RecyclerView depending of your dependencies and need.
 
 ## Summary
-- [Method 1 : Extends from our RecyclerView Adapter](#method-1-extends-from-our-recyclerview-adapter)
-- [Method 2 : Use your own Adapter with getAdapter](#method-2-use-your-own-adapter-with-getAdapter) 
-- [Notify the Adapter from your ItemAnimator](#notify-the-adapter-with-from-itemanimator)
+- [Method 1 : Extends from our RecyclerView Adapter](#method-1--extends-from-our-recyclerview-adapter)
+- [Method 2 : Use your own Adapter with getAdapter](#method-2--use-your-own-adapter-with-getadapter) 
+- [Notify the Adapter from your ItemAnimator](#notify-the-adapter-from-your-itemanimator)
 - [Instanciate a new TeadsNativeVideo](#instanciate-a-new-teadsnativevideo)
 - [Receiving TeadsNativeVideo Callbacks](#receiving-teadsnativevideo-callbacks)
 
