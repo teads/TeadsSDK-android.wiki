@@ -1,11 +1,5 @@
 RecyclerView is "a flexible view for providing a limited window into a large data set". Provided by Google as an external library, it offers new way to display a list of data, as ListView, but in a much powerfull and simple way. 
 
-
-
-```
-
-```
-
 **RecyclerView Support** : TeadsNativeVideo within a RecyclerView support the LinearLayoutManager and the GridLayoutManager. 
 
 **inBoard** and **inRead** is compatible with this view. Is this documentation we will explain the inRead implementation. inBoard is more simple as you don't need to create a TeadsConfiguration. 
