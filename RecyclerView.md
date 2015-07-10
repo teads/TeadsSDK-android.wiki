@@ -60,7 +60,7 @@ Here is a table that methods you should replace
 |`notifyItemRangeInserted` | `teadsNotifyItemRangeInserted` |
 |`notifyItemRangeRemoved` | `teadsNotifyItemRangeRemoved` |
 
-Next step : [Instanciate a new TeadsNativeVideo](#notify-the-adapter-with-from-itemanimator)
+Next step : [Instanciate a new TeadsNativeVideo](#instanciate-a-new-teadsnativevideo)
 
 
 
