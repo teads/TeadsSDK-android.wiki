@@ -127,8 +127,7 @@ public class SimpleItemAnimator extends DefaultItemAnimator {
 Also, don't forget to set the ItemAnimator the to RecyclerView. 
 
 ```java
-    mRecyclerView.setItemAnimator(
-            new ItemAnimator((TeadsNotify) mRecyclerView.getAdapter()));
+mRecyclerView.setItemAnimator(new ItemAnimator((TeadsNotify) mRecyclerView.getAdapter()));
 ```
 
 ### Instanciate a new TeadsNativeVideo
