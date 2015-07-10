@@ -50,6 +50,7 @@ Others methods remains the same, like `registerAdapterDataObserver`.
 ##### 2. Don't call `notifyItemRemove` (or other notify methods) but use `teadsNotifyItemRemoved`
 
 Here is a table that methods you should replace
+
 |Before|After|
 |------|-----|
 |`notifyItemChanged`| `teadsNotifyItemChanged` |
