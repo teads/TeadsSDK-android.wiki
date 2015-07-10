@@ -6,5 +6,6 @@ You can integrate inBoard ads in various ViewGroup:
 - [[ScrollView|InBoard-in-a-ScrollView]]
 - [[ListView|InBoard-in-a-ListView]]
 - [[WebView|InBoard-in-a-WebView]]
+- [[RecyclerView|RecyclerView]]
 
 Check also [[Good Practices|Good-Practices]] to see other and more advanced ways to implement an inBoard ad.
