@@ -62,7 +62,7 @@ In your WebViewClient, override or complete the following methods :
   }
 ```
 
-The main part is to call `mTeadsNativeVideo.getWebViewClientListener().shouldOverrideUrlLoading(view, url);` and `mTeadsNativeVideo.getWebViewClientListener().onPageFinished(view, url);`. **If you don't call this methods, you video will not be shawn.**
+The main part is to call `mTeadsNativeVideo.getWebViewClientListener().shouldOverrideUrlLoading(view, url);` and `mTeadsNativeVideo.getWebViewClientListener().onPageFinished(view, url);`. **If you don't call this methods, the ad/video will not be shawn.**
 
 To instanciate the TeadsNativeVideo with your own WebView, you have to use this constructor:
 ```java
