@@ -4,6 +4,7 @@
   - [Track your video ad status](#track-your-video-ad-status)
   - [Pause/resume your video ad](#pauseresume-your-video-ad)
   - [WebView, Scroll and WebViewClient listeners](#webview-scroll-and-webviewclient-listeners)
+- [Reset](#reset)
 - [Clean resources used by an ad](#clean-resources-used-by-an-ad)
 
 ###Native video
@@ -56,10 +57,16 @@ When playing video inside ViewPager's fragment (for eg.), you can use an Event B
 
 WebView advanced technics has moved to [[Advanced WebView|Advanced-WebView]]
 
+###Reset
+From version 1.5.4, the `reset()` method allow you to manually reset TeadsNativeVideo and TeadsInterstitial. It will cancel the current load, stop any network request, clean player and reset views. The object will still be available and you can call `load()` to display another video. 
+
+If you wan't to clean everything, see [clean](#clean-resources-used-by-an-ad)
 
 ###Clean resources used by an ad
 
-If you want to deallocate a native video and all its content, you can call `clean` method : all elements related to native video will be cleaned, and if video view has been displayed it will be removed.
+If you want to deallocate a native video and all its content, you can call `clean` method : all elements related to native video will be cleaned, and if video view has been displayed it will be removed. Network request will also be canceled.
+
+**This action is final and the object will not be reusable** 
 
 **When using an Activity :**
 Override onDestroy() method of your Activity
