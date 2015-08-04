@@ -5,6 +5,7 @@
 - [Delegate events via JavascriptInterface](#delegate-events-via-javascriptinterface)
 - [Custom scrollable view](#custom-scrollable-view)
 - [Parent view](#parent-view)
+- [Reusing TeadsNativeVideo](#reusing-teadsnativevideo)
 
 ###Advanced WebView
 
@@ -254,3 +255,45 @@ In some more complexe view hierarchy, the view that should be move when the Ad i
 
 ####Parent view
 If you are using a WebView in a ScrollView (for example, could be other view types), the automatic insertion could not work properly. In this case, the view will not scroll as it should and should be inserted as a direct child as the ScrollView. To do this, see [[insertionParent|Customize-Ad#insertionParent]]
+
+####Reusing TeadsNativeVideo
+
+If you need to reuse an instance of TeadsNativeVideo for the same
+WebView (for example if you use a PagerAdapter based on view recycling), read the following. 
+
+1. Call `reset()` on TeadsNativeVideo instance when you are done using the WebView. For example when the view item of PagerAdapter is destroyed. 
+2. When you are reattaching the WebView and if you want to load the Ad, **before** calling `load()`, call `webviewNotifyLoad()`.
+
+Example of a custom view class:
+```java
+    // Call from instantiateItem of PagerAdapter
+    public void initView(){
+        if(mTeadsNativeVideo == null){
+            mTeadsNativeVideo = new TeadsNativeVideo(
+                    activity,
+                    mWebView,
+                    "2222",
+                    TeadsNativeVideo.NativeVideoContainerType.inRead,
+                    new SimpleTeadsNativeVideoEventListener() {
+                        @Override
+                        public void nativeVideoDidLoad() {
+                            super.nativeVideoDidLoad();
+                            Log.d(LOG_TAG, "didLoad");
+                        }
+                    },
+                    teadsConfig,
+                    null);
+        } else {
+            mTeadsNativeVideo.webviewNotifyLoad();
+        }
+
+        mTeadsNativeVideo.load();
+
+    }
+
+    // Called from destroyItem of PagerAdapter
+    public void resetWebView() {
+        mWebView.loadUrl("about:blank");
+        mTeadsNativeVideo.reset();
+    }
+```

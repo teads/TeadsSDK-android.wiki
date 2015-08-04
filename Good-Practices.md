@@ -58,7 +58,7 @@ When playing video inside ViewPager's fragment (for eg.), you can use an Event B
 WebView advanced technics has moved to [[Advanced WebView|Advanced-WebView]]
 
 ###Reset
-From version 1.5.4, the `reset()` method allow you to manually reset TeadsNativeVideo and TeadsInterstitial. It will cancel the current load, stop any network request, clean player and reset views. The object will still be available and you can call `load()` to display another video. 
+From version 1.5.x , the `reset()` method allow you to manually reset TeadsNativeVideo and TeadsInterstitial. It will cancel the current load, stop any network request, clean player and reset views. The object will still be available and you can call `load()` to display another video. 
 
 If you wan't to clean everything, see [clean](#clean-resources-used-by-an-ad)
 
