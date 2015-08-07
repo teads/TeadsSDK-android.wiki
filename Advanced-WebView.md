@@ -261,7 +261,7 @@ If you are using a WebView in a ScrollView (for example, could be other view typ
 If you need to reuse an instance of TeadsNativeVideo for the same
 WebView (for example if you use a PagerAdapter based on view recycling), read the following. 
 
-1. Call `reset()` on TeadsNativeVideo instance when you are done using the WebView. For example when the view item of PagerAdapter is destroyed. 
+1. Do not call `reset()` on TeadsNativeVideo instance when you are done using the WebView.
 2. When you are reattaching the WebView and if you want to load the Ad, **before** calling `load()`, call `webviewNotifyLoad()`.
 
 Example of a custom view class:
@@ -294,6 +294,5 @@ Example of a custom view class:
     // Called from destroyItem of PagerAdapter
     public void resetWebView() {
         mWebView.loadUrl("about:blank");
-        mTeadsNativeVideo.reset();
     }
 ```
