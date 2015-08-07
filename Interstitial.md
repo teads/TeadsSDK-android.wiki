@@ -64,6 +64,7 @@ Example :
 
 `TeadsNativeVideoEventListener` includes a variety of callbacks that you may choose to implement in your class. Using these callback methods, you can be notified of events such as when an ad has successfully loaded.
 
+You can also use our `SimpleTeadsInterstitialEventListener` class (which implement `TeadsInterstitialEventListener`) to only use the listener you need.
 
   ```java
 /**
@@ -115,5 +116,9 @@ public interface TeadsInterstitialEventListener {
      */
     public void teadsInterstitialRewardUnlocked();
 
+    /**
+     * Interstitial did clean
+     */
+    public void teadsInterstitialDidClean();
 }
 ```

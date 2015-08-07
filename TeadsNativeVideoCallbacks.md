@@ -132,5 +132,10 @@ public interface TeadsNativeVideoEventListener {
      * NativeVideo has been cleaned
      */
     void nativeVideoDidClean();
+    
+    /**
+     * NativeVideo didn't found a WebView slot to insert in
+     */
+    void nativeVideoWebViewNoSlotAvailable();
 }
   ```
