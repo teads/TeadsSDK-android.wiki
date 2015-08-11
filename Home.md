@@ -15,7 +15,6 @@
   -  Native video
     -  [[inRead|inRead]]
     -  [[inBoard|inBoard]]
-    -  [[inSwipe|inSwipe]]
     -  [[custom view|TeadsVideoView]]
   -  [[Interstitial (inFlow)|Interstitial]]
 
