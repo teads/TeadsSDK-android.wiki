@@ -1,3 +1,8 @@
+##[DEPRECATED]
+## 08/2015 : Teads SDK will no longer support inSwipe. Use inRead on inBoard instead. 
+
+*This page is left for historical purpose*
+
 InSwipe ad placement differs from inRead and inBoard as it provides a full interactive experience. It is presented inside a ViewPager between two page/fragment at the position of your choice.
 
 ###Summary
