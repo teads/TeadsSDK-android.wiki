@@ -12,23 +12,23 @@
 
 ### What is the TeadsVideoView
 
-Each Android application is different. You may are using customs views in a sophisticated way that won't allow our inRead or inBoard to simply automatically work.
+Each Android application is different. You may are using custom views in a sophisticated way that won't allow our inRead or inBoard to simply automatically work.
 
 Starting from this, we put at your disposal what we call the "Custom" Native Video : its main goal is to give you our Ad view and its methods (to redefine size, make your own expanding animation etc..), and you will then just have to add it where you want it to be.
 
-The **Teads SDK Demo** application have two TeadsVideoView sample : 
+The **Teads SDK Demo** application has two TeadsVideoView samples : 
 - simple : [TeadsVideoView in a SrollView](https://github.com/teads/TeadsSDK-android/blob/develop/TeadsSDKDemo/app/src/main/java/tv/teads/teadssdkdemo/format/videoview/ScrollViewVideoViewFragment.java)
 - advanced : [TeadsVideoView in ListView with repeatable view](https://github.com/teads/TeadsSDK-android/blob/develop/TeadsSDKDemo/app/src/main/java/tv/teads/teadssdkdemo/format/videoview/AdvancedVideoViewFragment.java)
 
 ### How TeadsVideoView works 
 
-TeadsVideoView wrap :
+TeadsVideoView wraps :
 - a custom Teads view that can manage expand/collapse and inflate needed inner views (surface, buttons)
 - a TeadsNativeVideo. Not all methods of `TeadsNativeVideo` are available, if you need to use them, you can still use your own `TeadsNativeVideo` and init the TeadsVideoView with it (`teadsVideoView.init(yourTeadsNativeVideo)`)
 
-**What TeadsVideoView handle**
+**What TeadsVideoView handles**
 - loading the ad and playing video
-- opening fullscreen or browser, pause the video in this case
+- opening fullscreen or browser, and pausing the video in this case
 
 **What TeadsVideoView CAN do**
 - open methods to know if view is visible or not
@@ -36,7 +36,7 @@ TeadsVideoView wrap :
 - collapse and expand animations
 - method to force `setCollapsed` and `setExpanded`
 
-**What TeadsVideoView DIDN'T handle**
+**What TeadsVideoView DOESN'T handle**
 - play/pause (except pause on fullscreen/browser open)
 - lock screen event
 - scroll events
@@ -45,7 +45,7 @@ TeadsVideoView wrap :
 
 ### Simple integration guide
 
-This integration guide is based on the [simple sample](https://github.com/teads/TeadsSDK-android/blob/develop/TeadsSDKDemo/app/src/main/java/tv/teads/teadssdkdemo/format/videoview/ScrollViewVideoViewFragment.java) from the demo app. It assume you want to display the Ad between two textviews.
+This integration guide is based on the [simple sample](https://github.com/teads/TeadsSDK-android/blob/develop/TeadsSDKDemo/app/src/main/java/tv/teads/teadssdkdemo/format/videoview/ScrollViewVideoViewFragment.java) from the demo app. It assumes that you want to display the Ad between two textviews.
 
 ####Step 1
 Add an TeadsVideoView to your layout, between the textviews.
@@ -61,7 +61,7 @@ And retrieve it in your activity/fragment :
     mTeadsVideoView = (TeadsVideoView) rootView.findViewById(R.id.videoview);
 
 ####Step 2
-Initialise the `TeadsVideoView` (in `onViewCreated` if you are using a fragment, or in `onCreate` for an Activity);
+Initialize the `TeadsVideoView` (in `onViewCreated` if you are using a fragment, or in `onCreate` for an Activity);
 
 To init the mTeadsVideoView, you need to pass : 
 - the Activity,
@@ -161,7 +161,7 @@ To handle Ad event, you should implement the following methods :
 ####Step 5
 **Manage scroll events** 
 
-In the past example, we call a method `checkVisibility()` the method that will be called each time we need to pause or resume the Ad according to the visibility. This is the method that you call on scroll events. 
+In the previous example, we are calling a method `checkVisibility()`, the method that will be called each time we need to pause or resume the Ad according to the visibility. This is the method that you call on scroll events. 
 
 ```java
     /**
@@ -190,10 +190,11 @@ In the past example, we call a method `checkVisibility()` the method that will b
     }
 ```
 
-To listen the ScrollView scroll, you can use `mScrollView.getViewTreeObserver().addOnScrollChangedListener(this);` and call `checkVisibility()` in `onScrollChanged()` listener.
+To listen to the ScrollView scroll, you can use `mScrollView.getViewTreeObserver().addOnScrollChangedListener(this);` and call `checkVisibility()` in `onScrollChanged()` listener.
 
 ####Step 6
 **Manage fragment/activity lifecycle** 
+
 You need to handle the fragment or activity lifecycle to not have blank ad or not playing ad. For example:
 - checkVisibility in `onResume()`
 - clean TeadsVideoView (using `mTeadsVideoView.clean();`) in `onDestroyView` and reset your flags
