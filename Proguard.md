@@ -49,4 +49,14 @@ You have to add the following lines (to keep some Teads and dependencies classes
     **[] $VALUES;
     public *;
 }
+
+# Google Play Services (used by reflection)
+-keep public class com.google.android.gms.ads.identifier.AdvertisingIdClient {
+    **[] $VALUES;
+    public *;
+}
+
+-keep public class com.google.android.gms.ads.identifier.AdvertisingIdClient$* {
+   *;
+}
 ```
