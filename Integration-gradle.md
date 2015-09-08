@@ -20,7 +20,7 @@ In your IDE :
     ```
 4. Be sure to ave google play services library, at least the `ads` and `base`
     ```groovy
-        compile 'com.google.android.gms:play-services:7.8.0'
+    compile 'com.google.android.gms:play-services:7.8.0'
     ```
 
 5. Add this `packagingOptions` 
