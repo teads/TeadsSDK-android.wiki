@@ -18,8 +18,12 @@ In your IDE :
         transitive = true;
     }
     ```
+4. Be sure to ave google play services library, at least the `ads` and `base`
+    ```groovy
+        compile 'com.google.android.gms:play-services:7.8.0'
+    ```
 
-4. Add this `packagingOptions` 
+5. Add this `packagingOptions` 
     ```goovy
     android {
         compileSdkVersion 22
@@ -37,9 +41,9 @@ In your IDE :
 
     *Note: We internaly use Jackson parser and due to issue when building the app, we have to exclude the two files from the gradle build task. A new faster parser will be replacing Jackson in upcoming release.*
 
-5. Sync gradle (via Sync Now button, or clean/rebuild gradle)
+6. Sync gradle (via Sync Now button, or clean/rebuild gradle)
 
-6. Complete your AndroidManifest.xml
+7. Complete your AndroidManifest.xml
 
     Add this attributes to your application AndroidManifest.xml
 
@@ -124,6 +128,7 @@ repositories{
 
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile 'com.google.android.gms:play-services:7.8.0'
 
     // Teads SDK
     compile ('tv.teads.sdk:androidsdk:1.5.8@aar') {
