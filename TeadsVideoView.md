@@ -282,6 +282,16 @@ Public methods of `TeadsVideoView` that you could use to complete your integrati
     public boolean isVisible()
 
     /**
+     * Check if the view is visible. Take care of collapsed height, enough height to expand and 50% height.
+     * The 50% visibility calcul take account of the offset.
+     * This method is used when a view is over the AdView and we need to take account of his height to know if the Ad view is visible.
+     *
+     * @param offset the offset used to calculate the 50% of visibility
+     * @return true if visible, false otherwise
+     */
+    public boolean isVisible(int offset)
+
+    /**
      * Custom visibility check for special WebView case.
      * @return true if visible, false otherweise
      */
