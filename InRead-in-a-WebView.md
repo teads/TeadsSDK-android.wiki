@@ -8,7 +8,8 @@
 
 ###Display an inRead in a WebView
 
-The video will be placed between your WebView content.
+The video will be placed between your WebView content.  
+*Note: Teads Android SDK is not yet compatible with CrossWalk WebViews.*
 
 
 ####Step 1
