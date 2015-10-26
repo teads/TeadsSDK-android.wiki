@@ -140,7 +140,7 @@ To instanciate the TeadsNativeVideo without a TeadsObservableWebView, use this c
 
 
 ####Delegate events via JavascriptInterface
-If you want to pass events from WebView to Android native code, you have to register a JavascriptInterface. In some case (eg. crossplatform app with WebView), the Teads SDK cannot register the Interface. The result will be that any format will not be displayed. Is this case you have to delegate events to Teads SDK. 
+If you want to pass events from WebView to Android native code, you have to register a JavascriptInterface. In some case (eg. crossplatform app with WebView), the Teads SDK cannot register the Interface. The result will be that any format will not be displayed. In this case you have to delegate events to Teads SDK. 
 
 1. To intercept javascript events, register an inteface with `TeadsSDK` name. 
     ```java
