@@ -18,7 +18,7 @@ In your IDE :
         transitive = true;
     }
     ```
-4. Be sure to ave google play services library, at least the `ads` and `base`
+4. Be sure to have google play services library, at least the `ads` and `base`
     ```groovy
     compile 'com.google.android.gms:play-services:7.8.0'
     ```

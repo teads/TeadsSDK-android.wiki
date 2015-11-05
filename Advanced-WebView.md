@@ -140,7 +140,7 @@ To instanciate the TeadsNativeVideo without a TeadsObservableWebView, use this c
 
 
 ####Delegate events via JavascriptInterface
-If you want to pass events from WebView to Android native code, you have to register a JavascriptInterface. In some case (eg. crossplatform app with WebView), the Teads SDK cannot register the Interface. The result will be that any format will not be displayed. Is this case you have to delegate events to Teads SDK. 
+If you want to pass events from WebView to Android native code, you have to register a JavascriptInterface. In some case (eg. crossplatform app with WebView), the Teads SDK cannot register the Interface. The result will be that any format will not be displayed. In this case you have to delegate events to Teads SDK. 
 
 1. To intercept javascript events, register an inteface with `TeadsSDK` name. 
     ```java
@@ -261,7 +261,7 @@ If you are using a WebView in a ScrollView (for example, could be other view typ
 If you need to reuse an instance of TeadsNativeVideo for the same
 WebView (for example if you use a PagerAdapter based on view recycling), read the following. 
 
-1. Do not call `reset()` on TeadsNativeVideo instance when you are done using the WebView.
+1. Call `reset()` on TeadsNativeVideo instance when you are done using the WebView.
 2. When you are reattaching the WebView and if you want to load the Ad, **before** calling `load()`, call `webviewNotifyLoad()`.
 
 Example of a custom view class:
@@ -294,5 +294,6 @@ Example of a custom view class:
     // Called from destroyItem of PagerAdapter
     public void resetWebView() {
         mWebView.loadUrl("about:blank");
+        mTeadsNativeVideo.reset();
     }
 ```
