@@ -1,7 +1,7 @@
 ### Install the SDK using a Library project
 
 
-The Teads SDK is available in a library project available [here](https://github.com/teads/TeadsSDK-android/releases/download/v1.6.1/teads-sdk-1.6.1.zip). 
+The Teads SDK is available in a library project available [here](https://github.com/teads/TeadsSDK-android/releases/download/v1.6.3/teads-sdk-1.6.3.zip). 
 ###Summary
 - [Setup using Eclipse](#setup-using-eclipse)
 - [Setup using Android Studio](#setup-using-android-studio)
@@ -56,7 +56,7 @@ The Teads SDK is available in a library project available [here](https://github.
 
 #### Setup using Android Studio
 
-It's not possible to use the library project in Android Studio. If you don't wan't to add the dependencies with gradle `'tv.teads.sdk:androidsdk:1.6.1@aar'`, You can still use the `aar` that you can found on Bintray, select version and download the `aar` in your project libs folder ([example](https://bintray.com/teads/TeadsSDK-android/AndroidSDK/1.6.1/view#files)). 
+It's not possible to use the library project in Android Studio. If you don't wan't to add the dependencies with gradle `'tv.teads.sdk:androidsdk:1.6.3@aar'`, You can still use the `aar` that you can found on Bintray, select version and download the `aar` in your project libs folder ([example](https://bintray.com/teads/TeadsSDK-android/AndroidSDK/1.6.3/view#files)). 
 
 To use the `aar`, add the following code to your app `build.gradle`
 ```groovy
@@ -85,7 +85,7 @@ dependencies {
     compile 'com.google.android.exoplayer:exoplayer:r1.3.3'
     compile 'com.squareup.picasso:picasso:2.5.0'
     ...
-    compile 'tv.teads.sdk:androidsdk:1.6.1@aar'
+    compile 'tv.teads.sdk:androidsdk:1.6.3@aar'
 }
 ```
 By adding the tv.teads.sdk dependencies refering to a local aar, it will not add teads sdk dependencies, so you have to add it in your own gradle. 

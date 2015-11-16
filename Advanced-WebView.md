@@ -293,7 +293,7 @@ Example of a custom view class:
 
     // Called from destroyItem of PagerAdapter
     public void resetWebView() {
-        mWebView.loadUrl("about:blank");
         mTeadsNativeVideo.reset();
+        mWebView.loadUrl("about:blank");
     }
 ```

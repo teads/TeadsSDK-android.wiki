@@ -4,6 +4,7 @@ TeadsConfiguration object is basically used for the AdPosititon but is more powe
 
 ###Summary
 - [webViewSelector](#webviewselector)
+- [preventWebViewAutoClean](#preventWebViewAutoClean)
 - [adPosition](#adposition)
 - [activityTransition](#activitytransition)
 - [persistentView](#persistentview)
@@ -14,13 +15,18 @@ TeadsConfiguration object is basically used for the AdPosititon but is more powe
 
 ###webViewSelector
 *(String)* `teadsConfiguration.webViewSelector` is used for changing the InRead WebView selector so you can display the Ad after the selector. Set a DOM selector as a String to use it. 
-*Default selector is calculated by Teads Algorithm.*
+**Default selector is calculated by Teads algorithm.**
 
 Example : 
 ```java
 teadsConfiguration.webViewSelector = ".auteur";
 ```
 
+
+###preventWebViewAutoClean
+*(boolean)* When `teadsConfiguration.preventWebViewAutoClean` is `true`, Teads Ads using WebViews will not be removed when user navigate to another url/page. You will have to do it manually. 
+
+**Default false.**
 
 ###adPosition
 *(int)* Used for InSwipe or ListView Ad position. see [[inRead ListView step 4|InRead-in-a-ListView#step-4]]
