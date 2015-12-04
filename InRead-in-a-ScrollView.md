@@ -115,7 +115,7 @@ Example :
     protected void onCreate(Bundle savedInstanceState) {
         ...
         mTeadsNativeVideo = new TeadsNativeVideo(
-                this.getActivity(),
+                this,
                 mFrameLayout,
                 "27695",
                 TeadsNativeVideo.NativeVideoContainerType.inRead,

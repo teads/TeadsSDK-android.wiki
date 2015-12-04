@@ -103,7 +103,7 @@ public void onViewCreated(View view, Bundle savedInstanceState){
 protected void onCreate(Bundle savedInstanceState) {
     ...
     mTeadsNativeVideo = new TeadsNativeVideo(
-            this.getActivity(),
+            this,
             mListView,
             "27695",
             TeadsNativeVideo.NativeVideoContainerType.inRead,
