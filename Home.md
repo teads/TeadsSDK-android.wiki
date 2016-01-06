@@ -9,7 +9,6 @@
 ### [[Integration|Integration]]
   -  [[Gradle setup|Integration-gradle]]
   -  [[Library project setup|Integration-project]]
-  -  [[Release|Release]]
 
 ### [[Ad Format Types|Ad-Format-Types]]
   -  Native video
