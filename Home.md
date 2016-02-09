@@ -1,6 +1,11 @@
+
+# Teads SDK V2 Documentation has moved to [mobile.teads.tv/sdk/documentation](http://mobile.teads.tv/sdk/documentation/)
+_Following documentation is left for historical purpose._
+
 ![Teads](http://teads-demos.s3.amazonaws.com/public/images/logo/logodemo_teadsen.png)
+
 ***
-# Teads Android SDK: Integration guide
+### Teads Android SDK: Integration guide
 
 ### [[Introduction & general information|Introduction]]
   - [[Compatibility|Introduction#Compatibility]]
